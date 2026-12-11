@@ -1,0 +1,1362 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Nosso Sim | Emanuely & Izabella</title>
+
+<style>
+/* ============================================
+   TEMA CASAMENTO - MARROM E AMARELO
+   Mantém a composição original
+   ============================================ */
+
+:root {
+    --marrom: #432718;
+    --marrom-claro: #765039;
+    --amarelo: #f5df83;
+    --creme: #fff9e5;
+    --borda: #d9bc75;
+}
+
+/* FUNDO PRINCIPAL DA PÁGINA */
+
+html,
+body {
+    background: #432718 !important;
+    color: #f5df83 !important;
+}
+
+/* CABEÇALHO */
+
+header {
+    background: radial-gradient(
+        circle at 50% 0%,
+        #765039 0%,
+        #432718 70%
+    ) !important;
+
+    color: #f5df83 !important;
+}
+
+.eyebrow,
+.subtitle,
+.names {
+    color: #f5df83 !important;
+}
+
+.names span {
+    color: #ffe89b !important;
+}
+
+/* CARDS FINANCEIROS */
+
+.card {
+    background: #513321 !important;
+    color: #f5df83 !important;
+    border: 1px solid #d9bc75 !important;
+    box-shadow: 0 8px 28px rgba(20, 10, 5, 0.25);
+}
+
+/* TEXTOS E INDICADORES */
+
+.label,
+.muted,
+.last-update,
+.section-title,
+.stat-value,
+.amount,
+.entry strong,
+.entry small,
+footer {
+    color: #f5df83 !important;
+}
+
+/* ETIQUETA DA META */
+
+.pill {
+    background: #f5df83 !important;
+    color: #432718 !important;
+}
+
+/* BARRA DE PROGRESSO */
+
+.progress {
+    background: #765039 !important;
+}
+
+.progress-fill {
+    background: #f5df83 !important;
+}
+
+/* CONTAGEM REGRESSIVA */
+
+.count {
+    background: #432718 !important;
+    border: 1px solid #d9bc75 !important;
+}
+
+.days {
+    color: #f5df83 !important;
+}
+
+/* FORMULÁRIO */
+
+.field label {
+    color: #f5df83 !important;
+}
+
+input,
+select {
+    background: #fff9e5 !important;
+    color: #432718 !important;
+    border: 1px solid #d9bc75 !important;
+}
+
+input::placeholder {
+    color: #8b7355;
+}
+
+/* BOTÃO DE ADICIONAR */
+
+.btn {
+    background: #f5df83 !important;
+    color: #432718 !important;
+}
+
+.btn:hover {
+    background: #ffe89b !important;
+}
+
+/* BOTÃO DE EXPORTAÇÃO */
+
+.secondary {
+    background: transparent !important;
+    color: #f5df83 !important;
+    border: 1px solid #f5df83 !important;
+}
+
+.secondary:hover {
+    background: #765039 !important;
+}
+
+/* EXTRATO FINANCEIRO */
+
+.entry {
+    border-bottom: 1px solid #765039 !important;
+}
+
+.entry .money {
+    color: #f5df83 !important;
+}
+
+.entry button {
+    color: #f5df83 !important;
+}
+
+.empty {
+    color: #f5df83 !important;
+}
+
+/* MENSAGENS DE ERRO */
+
+.error {
+    color: #ffb5a8 !important;
+}
+
+/* RODAPÉ */
+
+footer {
+    color: #f5df83 !important;
+}
+
+body {
+    margin: 0;
+    background: var(--amarelo);
+    color: var(--marrom);
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+button, input, select {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+header {
+    padding: 48px 20px 36px;
+    text-align: center;
+    background: radial-gradient(
+        circle at 50% 0%,
+        #fff5c4,
+        transparent 65%
+    );
+}
+
+.eyebrow {
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    font-weight: bold;
+}
+
+.names {
+    font-family: Georgia, serif;
+    font-size: clamp(35px, 6vw, 68px);
+    font-weight: normal;
+    margin: 13px 0;
+}
+
+.names span {
+    font-style: italic;
+    color: #8e5b2e;
+}
+
+.subtitle {
+    font-size: 14px;
+    letter-spacing: 2px;
+}
+
+.icon {
+    font-size: 42px;
+    margin-top: 20px;
+}
+
+.container {
+    max-width: 1120px;
+    margin: auto;
+    padding: 0 20px 60px;
+}
+
+.card {
+    background: rgba(255, 252, 235, 0.9);
+    border: 1px solid #dfc77f;
+    border-radius: 20px;
+    box-shadow: 0 8px 28px #68410f12;
+    padding: 26px;
+}
+
+.hero {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 18px;
+}
+
+.label {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 1.6px;
+    font-weight: bold;
+    color: var(--marrom-claro);
+}
+
+.amount {
+    font-family: Georgia, serif;
+    font-size: clamp(40px, 6vw, 67px);
+    margin: 12px 0;
+}
+
+.progress {
+    height: 13px;
+    border-radius: 20px;
+    background: #e7d8a6;
+    overflow: hidden;
+    margin: 22px 0 9px;
+}
+
+.progress-fill {
+    height: 100%;
+    width: 0%;
+    background: var(--marrom);
+    border-radius: 20px;
+    transition: width 0.3s;
+}
+
+.row {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.muted {
+    font-size: 13px;
+    color: #7d5b44;
+}
+
+.pill {
+    display: inline-block;
+    padding: 8px 12px;
+    background: #f0e2b4;
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin: 18px 0;
+}
+
+.stat-value {
+    font-family: Georgia, serif;
+    font-size: 28px;
+    margin: 12px 0 4px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: 1fr 1.25fr;
+    gap: 18px;
+}
+
+.section-title {
+    font-family: Georgia, serif;
+    font-size: 25px;
+    font-weight: normal;
+    margin: 0 0 20px;
+}
+
+label {
+    display: block;
+    font-size: 13px;
+    font-weight: bold;
+    margin-bottom: 7px;
+}
+
+input, select {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #c9ad75;
+    border-radius: 10px;
+    background: #fffdf3;
+    color: var(--marrom);
+}
+
+.field {
+    margin-bottom: 15px;
+}
+
+.btn {
+    background: var(--marrom);
+    color: #fff6db;
+    border: none;
+    border-radius: 10px;
+    padding: 13px 18px;
+    font-weight: bold;
+}
+
+.btn:hover {
+    background: #68402a;
+}
+
+.secondary {
+    background: transparent;
+    border: 1px solid #ad8a58;
+    color: var(--marrom);
+    padding: 8px 11px;
+    border-radius: 9px;
+}
+
+.entry {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 15px 0;
+    border-bottom: 1px solid #e5d7ac;
+}
+
+.entry:last-child {
+    border-bottom: none;
+}
+
+.entry strong {
+    display: block;
+    margin-bottom: 5px;
+}
+
+.entry small {
+    color: #856b56;
+}
+
+.entry .money {
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+.entry button {
+    border: none;
+    background: transparent;
+    color: #80553a;
+    font-size: 20px;
+    padding: 6px;
+}
+
+.empty {
+    text-align: center;
+    color: #856b56;
+    padding: 38px 8px;
+}
+
+.countdowns {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 15px;
+}
+
+.count {
+    padding: 15px;
+    border: 1px solid #e0cb94;
+    border-radius: 13px;
+}
+
+.days {
+    font-family: Georgia, serif;
+    font-size: 36px;
+    margin: 7px 0;
+}
+
+.last-update {
+    font-size: 12px;
+    color: #795840;
+    margin-top: 14px;
+}
+
+.error {
+    color: #a52d1d;
+    font-size: 13px;
+    min-height: 17px;
+}
+
+footer {
+    text-align: center;
+    font-size: 12px;
+    color: #795840;
+    padding: 26px;
+}
+
+@media(max-width: 760px) {
+    .hero, .grid {
+        grid-template-columns: 1fr;
+    }
+
+    .stats {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .stats .card:last-child {
+        grid-column: span 2;
+    }
+
+    .card {
+        padding: 20px;
+    }
+
+    .countdowns {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="eyebrow">
+        Nossa história, nosso futuro
+    </div>
+
+    <h1 class="names">
+        Emanuely <span>&</span> Izabella
+    </h1>
+
+    <div class="subtitle">
+        COLODETE & MARTINS · 17 NOVEMBRO 2029
+    </div>
+
+    <div class="icon">
+        💍 ✨ 💰
+    </div>
+</header>
+
+<main class="container">
+
+    <section class="hero">
+
+        <div class="card">
+
+            <div class="row">
+                <div class="label">
+                    Nosso fundo do casamento
+                </div>
+
+                <span class="pill">
+                    Meta mínima · R$ 6.000
+                </span>
+            </div>
+
+            <div class="amount" id="total">
+                R$ 0,00
+            </div>
+
+            <div class="muted">
+                Total arrecadado pelas duas até agora
+            </div>
+
+            <div class="progress">
+                <div
+                    class="progress-fill"
+                    id="progressFill">
+                </div>
+            </div>
+
+            <div class="row">
+                <span class="muted" id="percent">
+                    0% da meta mínima
+                </span>
+
+                <strong id="remaining">
+                    Faltam R$ 6.000,00
+                </strong>
+            </div>
+
+            <div class="last-update" id="updated">
+                Última atualização: nenhuma contribuição registrada
+            </div>
+
+        </div>
+
+        <div class="card">
+
+            <div class="label">
+                Contagem regressiva
+            </div>
+
+            <div class="countdowns">
+
+                <div class="count">
+
+                    <div class="label">
+                        Arrecadação · 20/11/2027
+                    </div>
+
+                    <div class="days" id="daysGoal">
+                        --
+                    </div>
+
+                    <div class="muted">
+                        dias restantes
+                    </div>
+
+                </div>
+
+                <div class="count">
+
+                    <div class="label">
+                        Casamento · 17/11/2029
+                    </div>
+
+                    <div class="days" id="daysWedding">
+                        --
+                    </div>
+
+                    <div class="muted">
+                        dias restantes
+                    </div>
+
+                </div>
+
+            </div>
+
+            <p class="muted">
+                Cada contribuição nos aproxima do nosso grande dia. ♡
+            </p>
+
+        </div>
+
+    </section>
+
+    <section class="stats">
+
+        <div class="card">
+
+            <div class="label">
+                Emanuely contribuiu
+            </div>
+
+            <div class="stat-value" id="eman">
+                R$ 0,00
+            </div>
+
+            <div class="muted" id="emanPct">
+                0% do total
+            </div>
+
+        </div>
+
+        <div class="card">
+
+            <div class="label">
+                Izabella contribuiu
+            </div>
+
+            <div class="stat-value" id="iza">
+                R$ 0,00
+            </div>
+
+            <div class="muted" id="izaPct">
+                0% do total
+            </div>
+
+        </div>
+
+        <div class="card">
+
+            <div class="label">
+                Valor acima da meta
+            </div>
+
+            <div class="stat-value" id="extra">
+                R$ 0,00
+            </div>
+
+            <div class="muted">
+                Tudo acima de R$ 6.000 também conta! ♡
+            </div>
+
+        </div>
+
+    </section>
+
+    <section class="grid">
+
+        <div class="card">
+
+            <h2 class="section-title">
+                Adicionar contribuição
+            </h2>
+
+            <form id="contributionForm">
+
+                <div class="field">
+
+                    <label for="person">
+                        Quem contribuiu?
+                    </label>
+
+                    <select id="person" required>
+                        <option value="Emanuely">
+                            Emanuely
+                        </option>
+
+                        <option value="Izabella">
+                            Izabella
+                        </option>
+                    </select>
+
+                </div>
+
+                <div class="field">
+
+                    <label for="value">
+                        Valor (R$)
+                    </label>
+
+                    <input
+                        id="value"
+                        type="number"
+                        min="0.01"
+                        step="0.01"
+                        placeholder="Ex.: 250,00"
+                        required>
+
+                </div>
+
+                <div class="field">
+
+                    <label for="date">
+                        Data da contribuição
+                    </label>
+
+                    <input
+                        id="date"
+                        type="date"
+                        required>
+
+                </div>
+
+                <div class="field">
+
+                    <label for="note">
+                        Descrição (opcional)
+                    </label>
+
+                    <input
+                        id="note"
+                        type="text"
+                        maxlength="100"
+                        placeholder="Ex.: Reserva do mês">
+
+                </div>
+
+                <div class="error" id="error"></div>
+
+                <button class="btn" type="submit">
+                    + Registrar contribuição
+                </button>
+
+            </form>
+
+        </div>
+
+        <div class="card">
+
+            <div class="row">
+
+                <h2 class="section-title">
+                    Extrato de contribuições
+                </h2>
+
+                <button
+                    class="secondary"
+                    type="button"
+                    id="exportButton">
+
+                    ↓ Exportar CSV
+
+                </button>
+
+            </div>
+
+            <p class="muted">
+                Histórico de todos os valores adicionados,
+                do mais recente ao mais antigo.
+            </p>
+
+            <div id="entries"></div>
+
+        </div>
+
+    </section>
+
+    <footer>
+        Feito com amor para o nosso grande dia ♡
+        <br>
+        Emanuely Colodete & Izabella Martins
+    </footer>
+
+</main>
+
+<script>
+
+// ======================================================
+// CONFIGURAÇÕES
+// ======================================================
+
+const META = 6000;
+
+const DATA_META = "2027-11-20";
+
+const DATA_CASAMENTO = "2029-11-17";
+
+const STORAGE_KEY = "casamento_emanuely_izabella";
+
+
+// ======================================================
+// ARMAZENAMENTO
+// ======================================================
+
+let contribuicoes = [];
+
+try {
+    const dadosSalvos = JSON.parse(
+        localStorage.getItem(STORAGE_KEY)
+    );
+
+    if (Array.isArray(dadosSalvos)) {
+        contribuicoes = dadosSalvos;
+    }
+
+} catch (erro) {
+    console.error("Erro ao carregar dados:", erro);
+}
+
+
+// ======================================================
+// FUNÇÕES AUXILIARES
+// ======================================================
+
+function moeda(valor) {
+
+    return new Intl.NumberFormat("pt-BR", {
+        style: "currency",
+        currency: "BRL"
+    }).format(valor);
+
+}
+
+
+function formatarData(data) {
+
+    const [ano, mes, dia] = data.split("-");
+
+    return `${dia}/${mes}/${ano}`;
+
+}
+
+
+function dataHoje() {
+
+    const hoje = new Date();
+
+    const ano = hoje.getFullYear();
+
+    const mes = String(
+        hoje.getMonth() + 1
+    ).padStart(2, "0");
+
+    const dia = String(
+        hoje.getDate()
+    ).padStart(2, "0");
+
+    return `${ano}-${mes}-${dia}`;
+
+}
+
+
+function diasRestantes(dataFinal) {
+
+    const [ano, mes, dia] = dataFinal
+        .split("-")
+        .map(Number);
+
+    const hoje = new Date();
+
+    const inicio = Date.UTC(
+        hoje.getFullYear(),
+        hoje.getMonth(),
+        hoje.getDate()
+    );
+
+    const fim = Date.UTC(
+        ano,
+        mes - 1,
+        dia
+    );
+
+    const diferenca = Math.ceil(
+        (fim - inicio) / 86400000
+    );
+
+    return Math.max(0, diferenca);
+
+}
+
+
+function salvarDados() {
+
+    try {
+
+        localStorage.setItem(
+            STORAGE_KEY,
+            JSON.stringify(contribuicoes)
+        );
+
+    } catch (erro) {
+
+        console.error(
+            "Erro ao salvar contribuições:",
+            erro
+        );
+
+    }
+
+}
+
+
+// ======================================================
+// ATUALIZAÇÃO DO PAINEL
+// ======================================================
+
+function atualizarPainel() {
+
+    let totalEmanuely = 0;
+    let totalIzabella = 0;
+
+    contribuicoes.forEach(item => {
+
+        if (item.pessoa === "Emanuely") {
+            totalEmanuely += Number(item.valor);
+        }
+
+        if (item.pessoa === "Izabella") {
+            totalIzabella += Number(item.valor);
+        }
+
+    });
+
+    const total = totalEmanuely + totalIzabella;
+
+    const percentual = (total / META) * 100;
+
+    const restante = Math.max(
+        0,
+        META - total
+    );
+
+    const excedente = Math.max(
+        0,
+        total - META
+    );
+
+
+    // TOTAL ARRECADADO
+
+    document.getElementById("total").textContent =
+        moeda(total);
+
+
+    // BARRA DE PROGRESSO
+
+    document.getElementById("progressFill").style.width =
+        Math.min(percentual, 100) + "%";
+
+    document.getElementById("percent").textContent =
+        percentual.toLocaleString("pt-BR", {
+            maximumFractionDigits: 1
+        }) + "% da meta mínima";
+
+
+    // VALOR RESTANTE
+
+    document.getElementById("remaining").textContent =
+        total >= META
+            ? "Meta mínima alcançada! ♡"
+            : "Faltam " + moeda(restante);
+
+
+    // CONTRIBUIÇÕES INDIVIDUAIS
+
+    document.getElementById("eman").textContent =
+        moeda(totalEmanuely);
+
+    document.getElementById("iza").textContent =
+        moeda(totalIzabella);
+
+
+    // PERCENTUAIS INDIVIDUAIS
+
+    const percentualEmanuely = total > 0
+        ? (totalEmanuely / total) * 100
+        : 0;
+
+    const percentualIzabella = total > 0
+        ? (totalIzabella / total) * 100
+        : 0;
+
+    document.getElementById("emanPct").textContent =
+        percentualEmanuely.toFixed(1).replace(".", ",") +
+        "% do total";
+
+    document.getElementById("izaPct").textContent =
+        percentualIzabella.toFixed(1).replace(".", ",") +
+        "% do total";
+
+
+    // VALOR ACIMA DA META
+
+    document.getElementById("extra").textContent =
+        moeda(excedente);
+
+
+    // CONTAGENS REGRESSIVAS
+
+    document.getElementById("daysGoal").textContent =
+        diasRestantes(DATA_META);
+
+    document.getElementById("daysWedding").textContent =
+        diasRestantes(DATA_CASAMENTO);
+
+
+    // DATA DA ÚLTIMA ATUALIZAÇÃO
+
+    if (contribuicoes.length > 0) {
+
+        const ultima = contribuicoes.reduce(
+            (atual, item) => {
+
+                return !atual ||
+                    item.criadoEm > atual.criadoEm
+                    ? item
+                    : atual;
+
+            },
+            null
+        );
+
+        document.getElementById("updated").textContent =
+            "Última atualização: " +
+            new Date(ultima.criadoEm).toLocaleString("pt-BR");
+
+    } else {
+
+        document.getElementById("updated").textContent =
+            "Última atualização: nenhuma contribuição registrada";
+
+    }
+
+
+    atualizarExtrato();
+
+}
+
+
+// ======================================================
+// EXTRATO FINANCEIRO
+// ======================================================
+
+function atualizarExtrato() {
+
+    const container = document.getElementById("entries");
+
+    container.innerHTML = "";
+
+
+    if (contribuicoes.length === 0) {
+
+        const mensagem = document.createElement("div");
+
+        mensagem.className = "empty";
+
+        mensagem.textContent =
+            "Ainda não há contribuições. Registrem a primeira!";
+
+        container.appendChild(mensagem);
+
+        return;
+
+    }
+
+
+    const ordenadas = [...contribuicoes].sort(
+        (a, b) => {
+
+            return b.data.localeCompare(a.data) ||
+                   b.criadoEm.localeCompare(a.criadoEm);
+
+        }
+    );
+
+
+    ordenadas.forEach(item => {
+
+        const linha = document.createElement("div");
+
+        linha.className = "entry";
+
+
+        const esquerda = document.createElement("div");
+
+        const nome = document.createElement("strong");
+
+        nome.textContent = item.pessoa;
+
+
+        const descricao = document.createElement("small");
+
+        descricao.textContent =
+            formatarData(item.data) +
+            (item.descricao
+                ? " · " + item.descricao
+                : "");
+
+
+        esquerda.appendChild(nome);
+
+        esquerda.appendChild(descricao);
+
+
+        const direita = document.createElement("div");
+
+        direita.style.display = "flex";
+
+        direita.style.alignItems = "center";
+
+
+        const valor = document.createElement("span");
+
+        valor.className = "money";
+
+        valor.textContent =
+            "+ " + moeda(item.valor);
+
+
+        const excluir = document.createElement("button");
+
+        excluir.type = "button";
+
+        excluir.textContent = "×";
+
+        excluir.title = "Excluir contribuição";
+
+
+        excluir.addEventListener("click", () => {
+
+            excluirContribuicao(item.id);
+
+        });
+
+
+        direita.appendChild(valor);
+
+        direita.appendChild(excluir);
+
+
+        linha.appendChild(esquerda);
+
+        linha.appendChild(direita);
+
+
+        container.appendChild(linha);
+
+    });
+
+}
+
+
+// ======================================================
+// INCLUIR CONTRIBUIÇÃO
+// ======================================================
+
+document.getElementById("contributionForm")
+    .addEventListener("submit", function(evento) {
+
+        evento.preventDefault();
+
+        const pessoa =
+            document.getElementById("person").value;
+
+        const valor =
+            Number(document.getElementById("value").value);
+
+        const data =
+            document.getElementById("date").value;
+
+        const descricao =
+            document.getElementById("note").value.trim();
+
+        const erro =
+            document.getElementById("error");
+
+        erro.textContent = "";
+
+
+        // VALIDAÇÕES
+
+        if (
+            !["Emanuely", "Izabella"].includes(pessoa) ||
+            !Number.isFinite(valor) ||
+            valor <= 0 ||
+            valor > 100000000 ||
+            !data
+        ) {
+
+            erro.textContent =
+                "Informe uma pessoa, uma data e um valor válido.";
+
+            return;
+
+        }
+
+
+        // NOVO REGISTRO
+
+        const novaContribuicao = {
+
+            id: window.crypto?.randomUUID
+                ? crypto.randomUUID()
+                : String(Date.now()) + Math.random(),
+
+            pessoa: pessoa,
+
+            valor: Math.round(valor * 100) / 100,
+
+            data: data,
+
+            descricao: descricao,
+
+            criadoEm: new Date().toISOString()
+
+        };
+
+
+        contribuicoes.push(novaContribuicao);
+
+
+        // SALVAR
+
+        salvarDados();
+
+
+        // LIMPAR CAMPOS
+
+        document.getElementById("value").value = "";
+
+        document.getElementById("note").value = "";
+
+
+        // ATUALIZAR PAINEL
+
+        atualizarPainel();
+
+    });
+
+
+// ======================================================
+// EXCLUIR CONTRIBUIÇÃO
+// ======================================================
+
+function excluirContribuicao(id) {
+
+    const confirmar = confirm(
+        "Deseja realmente excluir esta contribuição?"
+    );
+
+    if (!confirmar) {
+        return;
+    }
+
+
+    contribuicoes = contribuicoes.filter(
+        item => item.id !== id
+    );
+
+
+    salvarDados();
+
+    atualizarPainel();
+
+}
+
+
+// ======================================================
+// EXPORTAR EXTRATO CSV
+// ======================================================
+
+document.getElementById("exportButton")
+    .addEventListener("click", function() {
+
+        const linhas = [
+
+            [
+                "Data",
+                "Pessoa",
+                "Valor (R$)",
+                "Descrição"
+            ]
+
+        ];
+
+
+        contribuicoes.forEach(item => {
+
+            linhas.push([
+
+                formatarData(item.data),
+
+                item.pessoa,
+
+                Number(item.valor)
+                    .toFixed(2)
+                    .replace(".", ","),
+
+                item.descricao || ""
+
+            ]);
+
+        });
+
+
+        function escaparCSV(valor) {
+
+            return '"' +
+                String(valor).replaceAll('"', '""') +
+                '"';
+
+        }
+
+
+        const csv = "\uFEFF" + linhas
+            .map(linha =>
+                linha.map(escaparCSV).join(";")
+            )
+            .join("\r\n");
+
+
+        const arquivo = new Blob(
+            [csv],
+            {
+                type: "text/csv;charset=utf-8;"
+            }
+        );
+
+
+        const url = URL.createObjectURL(arquivo);
+
+
+        const link = document.createElement("a");
+
+        link.href = url;
+
+        link.download = "extrato_casamento.csv";
+
+        link.click();
+
+
+        setTimeout(() => {
+
+            URL.revokeObjectURL(url);
+
+        }, 1000);
+
+    });
+
+
+// ======================================================
+// INICIALIZAÇÃO
+// ======================================================
+
+// Preencher a data atual automaticamente
+
+document.getElementById("date").value =
+    dataHoje();
+
+
+// Atualizar os indicadores ao abrir a página
+
+atualizarPainel();
+
+
+// Atualizar as contagens regressivas periodicamente
+
+setInterval(() => {
+
+    document.getElementById("daysGoal").textContent =
+        diasRestantes(DATA_META);
+
+    document.getElementById("daysWedding").textContent =
+        diasRestantes(DATA_CASAMENTO);
+
+}, 60000);
+
+</script>
+
+</body>
+</html>
